@@ -1,4 +1,5 @@
 # VyapaarDrishti
+[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://vyapaardrishti.onrender.com)
 
 **Hyperlocal business advisory and community demand discovery**
 
@@ -123,5 +124,4 @@ This is a demonstration of the concept, not a production financial advisory serv
 ### 7. Admin Dashboard
 ![Admin Dashboard](screenshots/admin.png)
 
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://vyapaardrishti.onrender.com)
 
