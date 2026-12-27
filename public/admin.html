@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Admin / Moderation — VyapaarDrishti</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html" style="color:#fff;"><span class="mark">V</span> VyapaarDrishti</a>
+      <nav><a href="index.html">Home</a><a href="community.html">Public Portal</a><a href="entrepreneur.html">Entrepreneur Portal</a></nav>
+    </div>
+  </div>
+  <div class="container" style="padding-top:26px; padding-bottom:50px;">
+    <h2>Admin / Moderation</h2>
+    <p class="muted">Review reported needs, merge duplicates, update status, and moderate community insights. Demand scores are system-calculated and cannot be edited directly.</p>
+    <div class="card">
+      <div class="field-row">
+        <div class="field"><label>Filter by status</label>
+          <select id="ad_status"><option value="">All</option><option>Open</option><option>Under Analysis</option><option>Addressed</option><option>Archived</option></select>
+        </div>
+        <div class="field"><label></label><button class="btn btn-outline" onclick="Admin.load()">Refresh</button></div>
+      </div>
+    </div>
+    <div id="adminList"></div>
+  </div>
+  <script src="js/common.js"></script>
+  <script>
+    const Admin = {
+      needs: [],
+      async load() {
+        const el = document.getElementById('adminList');
+        el.innerHTML = '<p class="muted">Loading…</p>';
+        const { needs } = await apiGet('/api/admin/needs');
+        this.needs = needs;
+        const filter = document.getElementById('ad_status').value;
+        const filtered = filter ? needs.filter(n => n.status === filter) : needs;
+        el.innerHTML = filtered.map(n => `
+          <div class="need-card">
+            <div class="top-row">
+              <div>
+                <h4>${esc(n.title)}</h4>
+                <div class="need-meta"><span>📍 ${esc(n.locality)}, ${esc(n.city)}</span><span>🏷️ ${esc(n.category)}</span><span>👥 ${n.support_count} supporters</span><span>Demand score: ${n.demand_score}/100 (${n.demandSignal})</span></div>
+              </div>
+              <span class="badge ${statusBadgeClass(n.status)}">${statusDot(n.status)} ${esc(n.status)}</span>
+            </div>
+            <p class="muted">${esc(n.description)}</p>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; align-items:center;">
+              <select onchange="Admin.setStatus('${n.id}', this.value)">
+                ${['Open', 'Under Analysis', 'Addressed', 'Archived'].map(s => `<option ${s === n.status ? 'selected' : ''}>${s}</option>`).join('')}
+              </select>
+              <select id="mergeTarget-${n.id}">
+                <option value="">Merge into…</option>
+                ${needs.filter(x => x.id !== n.id).map(x => `<option value="${x.id}">${esc(x.title)}</option>`).join('')}
+              </select>
+              <button class="btn btn-outline btn-sm" onclick="Admin.merge('${n.id}')">Merge</button>
+            </div>
+          </div>`).join('') || '<p class="muted">No needs found.</p>';
+      },
+      async setStatus(id, status) {
+        try { await apiPost(`/api/admin/needs/${id}/status`, { status }); toast('Status updated'); this.load(); }
+        catch (e) { toast(e.message, 'error'); }
+      },
+      async merge(id) {
+        const target = document.getElementById('mergeTarget-' + id).value;
+        if (!target) return toast('Choose a need to merge into', 'error');
+        try { await apiPost(`/api/admin/needs/${id}/merge`, { intoNeedId: target }); toast('Needs merged'); this.load(); }
+        catch (e) { toast(e.message, 'error'); }
+      }
+    };
+    Admin.load();
+  </script>
+</body>
+</html>

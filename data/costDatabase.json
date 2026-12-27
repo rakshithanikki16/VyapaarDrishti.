@@ -1,0 +1,57 @@
+{
+  "Food & Bakery": {
+    "small":  { "min": 400000,  "max": 600000  },
+    "medium": { "min": 700000,  "max": 1000000 },
+    "large":  { "min": 1200000, "max": 2000000 }
+  },
+  "Retail": {
+    "small":  { "min": 300000,  "max": 500000  },
+    "medium": { "min": 600000,  "max": 1200000 },
+    "large":  { "min": 1500000, "max": 3000000 }
+  },
+  "Manufacturing": {
+    "small":  { "min": 800000,  "max": 1500000 },
+    "medium": { "min": 2000000, "max": 4000000 },
+    "large":  { "min": 5000000, "max": 10000000 }
+  },
+  "Agriculture": {
+    "small":  { "min": 200000,  "max": 400000  },
+    "medium": { "min": 500000,  "max": 1000000 },
+    "large":  { "min": 1500000, "max": 3000000 }
+  },
+  "Services": {
+    "small":  { "min": 150000,  "max": 300000  },
+    "medium": { "min": 400000,  "max": 800000  },
+    "large":  { "min": 1000000, "max": 2000000 }
+  },
+  "Education": {
+    "small":  { "min": 250000,  "max": 500000  },
+    "medium": { "min": 600000,  "max": 1200000 },
+    "large":  { "min": 1500000, "max": 3000000 }
+  },
+  "Healthcare": {
+    "small":  { "min": 500000,  "max": 900000  },
+    "medium": { "min": 1000000, "max": 2000000 },
+    "large":  { "min": 2500000, "max": 5000000 }
+  },
+  "Technology": {
+    "small":  { "min": 200000,  "max": 400000  },
+    "medium": { "min": 500000,  "max": 1000000 },
+    "large":  { "min": 1200000, "max": 2500000 }
+  },
+  "Beauty & Personal Care": {
+    "small":  { "min": 250000,  "max": 450000  },
+    "medium": { "min": 500000,  "max": 900000  },
+    "large":  { "min": 1000000, "max": 2000000 }
+  },
+  "Transportation": {
+    "small":  { "min": 300000,  "max": 600000  },
+    "medium": { "min": 700000,  "max": 1500000 },
+    "large":  { "min": 2000000, "max": 4000000 }
+  },
+  "Other": {
+    "small":  { "min": 200000,  "max": 500000  },
+    "medium": { "min": 500000,  "max": 1000000 },
+    "large":  { "min": 1200000, "max": 2500000 }
+  }
+}

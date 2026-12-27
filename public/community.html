@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Community Voice — VyapaarDrishti Public Portal</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html" style="color:#fff;"><span class="mark">V</span> VyapaarDrishti</a>
+      <nav>
+        <button class="linklike" data-nav="landing">Home</button>
+        <button class="linklike" data-nav="explore">Explore Needs</button>
+        <button class="linklike" data-nav="report">Report a Need</button>
+        <button class="linklike" data-nav="dashboard">My Dashboard</button>
+        <a href="entrepreneur.html">Entrepreneur Portal</a>
+      </nav>
+    </div>
+  </div>
+
+  <div class="container" style="padding-top:26px; padding-bottom:50px;">
+
+    <!-- LANDING -->
+    <section id="view-landing" class="view">
+      <div class="hero" style="padding:20px 0 30px;">
+        <h1>VyapaarDrishti — Community Voice</h1>
+        <p class="subtitle">Tell us what your locality needs. Your community's needs can help shape better local businesses and services.</p>
+        <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+          <button class="btn btn-gold" onclick="App.nav('report')">📝 Report a Local Need</button>
+          <button class="btn btn-outline" onclick="App.nav('explore')">🔍 Explore Local Needs</button>
+        </div>
+      </div>
+      <div class="card">
+        <h3>How It Works</h3>
+        <div class="grid cols-4">
+          <div><strong>1. Report</strong><p class="muted">A resident reports something that is missing or needed in their locality.</p></div>
+          <div><strong>2. Community Votes</strong><p class="muted">Other residents from the same locality vote if they face the same need.</p></div>
+          <div><strong>3. Demand Signal</strong><p class="muted">The system calculates how strongly the local community supports that need.</p></div>
+          <div><strong>4. Entrepreneur Insights</strong><p class="muted">Relevant needs are shown to entrepreneurs who may be able to address them.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- REGISTER -->
+    <section id="view-register" class="view hidden narrow">
+      <div class="card">
+        <h3>Join Community Voice</h3>
+        <p class="muted">Quick registration — just enough to associate you with your locality. Your contact details are never shown publicly.</p>
+        <div class="field"><label>Full Name *</label><input id="reg_name"></div>
+        <div class="field"><label>Mobile Number *</label><input id="reg_mobile"></div>
+        <div class="field"><label>Email</label><input id="reg_email" type="email" placeholder="optional"></div>
+        <div class="field-row">
+          <div class="field"><label>State *</label><input id="reg_state" value="Telangana"></div>
+          <div class="field"><label>City *</label><input id="reg_city" value="Hyderabad"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Locality / Area *</label><input id="reg_locality"></div>
+          <div class="field"><label>PIN Code</label><input id="reg_pincode"></div>
+        </div>
+        <button class="btn btn-primary btn-block" onclick="App.register()">Create Account &amp; Continue</button>
+      </div>
+    </section>
+
+    <!-- REPORT -->
+    <section id="view-report" class="view hidden narrow">
+      <div class="card">
+        <h3>What does your locality need?</h3>
+        <div class="field"><label>Need Title *</label><input id="rp_title" placeholder="e.g. No affordable fresh vegetable shop in our locality"></div>
+        <div class="field"><label>Description *</label><textarea id="rp_desc" rows="3" placeholder="Explain the problem — e.g. Residents have to travel 4–5 km to purchase fresh vegetables at reasonable prices."></textarea></div>
+        <div class="field-row">
+          <div class="field"><label>Category *</label>
+            <select id="rp_category">
+              <option>Food & Grocery</option><option>Healthcare</option><option>Education</option><option>Transportation</option>
+              <option>Banking & Financial Services</option><option>Retail</option><option>Repair & Maintenance</option><option>Agriculture</option>
+              <option>Childcare</option><option>Elderly Care</option><option>Fitness & Wellness</option><option>Beauty & Personal Care</option>
+              <option>Technology</option><option>Internet & Connectivity</option><option>Manufacturing</option><option>Waste Management</option>
+              <option>Water</option><option>Electricity</option><option>Infrastructure</option><option>Entertainment</option><option>Other</option>
+            </select>
+          </div>
+          <div class="field hidden" id="rp_customCatField"><label>Custom category</label><input id="rp_customCategory"></div>
+          <div class="field"><label>Need Type *</label>
+            <select id="rp_needtype">
+              <option>Missing Business</option><option>Missing Service</option><option>Missing Product</option>
+              <option>Missing Facility</option><option>Infrastructure Problem</option><option>Accessibility Problem</option><option>Other Local Need</option>
+            </select>
+          </div>
+        </div>
+        <h4 style="margin-top:14px;">Location of the Need</h4>
+        <div class="field-row">
+          <div class="field"><label>State *</label><input id="rp_state"></div>
+          <div class="field"><label>City *</label><input id="rp_city"></div>
+        </div>
+        <div class="field-row">
+          <div class="field"><label>Locality / Area *</label><input id="rp_locality"></div>
+          <div class="field"><label>PIN Code</label><input id="rp_pincode"></div>
+        </div>
+        <div class="field"><label>Landmark (optional)</label><input id="rp_landmark"></div>
+        <h4 style="margin-top:14px;">Optional Supporting Information</h4>
+        <div class="field-row">
+          <div class="field"><label>How often do you face this?</label>
+            <select id="rp_frequency"><option value="">Not specified</option><option>Daily</option><option>Several times a week</option><option>Weekly</option><option>Monthly</option><option>Occasionally</option></select>
+          </div>
+          <div class="field"><label>Distance you currently travel</label><input id="rp_distance" placeholder="e.g. 3-5 km"></div>
+        </div>
+        <button class="btn btn-primary" onclick="App.checkDuplicate()">Check &amp; Submit</button>
+        <div id="reportMsg" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- EXPLORE -->
+    <section id="view-explore" class="view hidden">
+      <h2>Explore What Your Locality Needs</h2>
+      <div class="card">
+        <div class="grid cols-4">
+          <div class="field"><label>Search</label><input id="ex_search" placeholder="e.g. pharmacy"></div>
+          <div class="field"><label>Locality</label><input id="ex_locality" placeholder="e.g. KPHB Phase 6"></div>
+          <div class="field"><label>Category</label><select id="ex_category"><option value="">All</option></select></div>
+          <div class="field"><label>Sort by</label><select id="ex_sort"><option value="demand">Demand signal</option><option value="supported">Most supported</option><option value="recent">Recently reported</option></select></div>
+        </div>
+        <button class="btn btn-primary btn-sm" onclick="App.loadExplore()">Apply Filters</button>
+      </div>
+      <div id="exploreList"></div>
+    </section>
+
+    <!-- NEED DETAIL -->
+    <section id="view-detail" class="view hidden narrow">
+      <button class="btn btn-ghost btn-sm" onclick="App.nav('explore')">← Back to Explore</button>
+      <div id="detailContent"></div>
+    </section>
+
+    <!-- DASHBOARD -->
+    <section id="view-dashboard" class="view hidden">
+      <h2>My Community Dashboard</h2>
+      <div id="dashboardContent"></div>
+    </section>
+
+  </div>
+
+  <footer class="site-footer">VyapaarDrishti Public Portal — a prototype demand indicator, not a guarantee of business demand.</footer>
+  <script src="js/common.js"></script>
+  <script src="js/community.js"></script>
+</body>
+</html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Entrepreneur Portal — VyapaarDrishti</title>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.4/chart.umd.min.js"></script>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <a class="brand" href="index.html" style="color:#fff;"><span class="mark">V</span> VyapaarDrishti</a>
+      <nav>
+        <a href="index.html">Home</a>
+        <a href="community.html">Public Portal</a>
+        <button class="linklike" id="resetDemoBtn" title="Reload demo entrepreneur data">Reset demo</button>
+      </nav>
+    </div>
+  </div>
+
+  <!-- ================= ONBOARDING WIZARD ================= -->
+  <div id="onboarding" class="container narrow" style="padding-top:30px; padding-bottom:60px;">
+    <div class="step-labels" id="stepLabels"></div>
+    <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:11%"></div></div>
+
+    <!-- Step 1: Personal Info -->
+    <section class="card wizard-step" data-step="1">
+      <h3>Personal Information</h3>
+      <div class="field-row">
+        <div class="field"><label>Full Name *</label><input id="p_name" placeholder="e.g. Anita Reddy"></div>
+        <div class="field"><label>Mobile Number *</label><input id="p_phone" placeholder="10-digit mobile number"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Age</label><input id="p_age" type="number" min="16" max="90"></div>
+        <div class="field"><label>Gender</label>
+          <select id="p_gender"><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option><option>Prefer not to say</option></select>
+        </div>
+      </div>
+      <div class="field"><label>Email</label><input id="p_email" type="email" placeholder="optional"></div>
+      <div class="field"><label>Address</label><input id="p_address" placeholder="Street / area"></div>
+      <div class="field-row">
+        <div class="field"><label>City *</label><input id="p_city" placeholder="e.g. Hyderabad"></div>
+        <div class="field"><label>State *</label><input id="p_state" placeholder="e.g. Telangana"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>PIN Code</label><input id="p_pincode" placeholder="e.g. 500072"></div>
+        <div class="field"><label>Social Category <span class="muted">(optional — used only to match relevant government schemes)</span></label>
+          <select id="p_socialcat"><option value="General">General</option><option value="SC">SC</option><option value="ST">ST</option><option value="OBC">OBC</option><option value="Other">Other</option></select>
+        </div>
+      </div>
+      <div class="flex-between" style="margin-top:10px;">
+        <span></span>
+        <button class="btn btn-primary" onclick="Wizard.submitPersonal()">Continue →</button>
+      </div>
+    </section>
+
+    <!-- Step 2: Experience & Skills -->
+    <section class="card wizard-step hidden" data-step="2">
+      <h3>Experience &amp; Skills</h3>
+      <div class="field"><label>Previous business experience</label><textarea id="e_prevbiz" rows="2" placeholder="e.g. Ran a home bakery for 2 years"></textarea></div>
+      <div class="field"><label>Work experience</label><textarea id="e_work" rows="2" placeholder="e.g. 3 years in a hotel kitchen"></textarea></div>
+      <div class="field-row">
+        <div class="field"><label>Years of experience</label><input id="e_years" type="number" min="0"></div>
+        <div class="field"><label>Certifications, if any</label><input id="e_certs" placeholder="e.g. FoSTaC Basic Food Safety"></div>
+      </div>
+      <div class="field">
+        <label>Relevant skills (select all that apply)</label>
+        <div class="checkbox-list" id="skillsChips"></div>
+        <div style="display:flex; gap:8px; margin-top:10px;">
+          <input id="customSkillInput" placeholder="Add another skill" style="flex:1;">
+          <button class="btn btn-outline btn-sm" onclick="Wizard.addCustomSkill()">Add</button>
+        </div>
+      </div>
+      <div class="flex-between" style="margin-top:10px;">
+        <button class="btn btn-ghost" onclick="Wizard.goTo(1)">← Back</button>
+        <button class="btn btn-primary" onclick="Wizard.submitExperience()">Continue →</button>
+      </div>
+    </section>
+
+    <!-- Step 3: Business Idea / Location / Category -->
+    <section class="card wizard-step hidden" data-step="3">
+      <h3>Business Information</h3>
+      <div class="field"><label>Business Idea *</label><textarea id="b_idea" rows="2" placeholder="e.g. I want to start a bakery"></textarea></div>
+      <div class="field"><label>Business Category *</label>
+        <select id="b_category"><option value="">Select a category</option></select>
+      </div>
+      <div class="field hidden" id="customCategoryField"><label>Custom category name</label><input id="b_customCategory" placeholder="e.g. Eco-friendly packaging manufacturing"></div>
+      <div class="field"><label>Is this a new idea or an existing business?</label>
+        <select id="b_stage"><option value="new">New business</option><option value="existing">Existing business</option></select>
+      </div>
+      <h4 style="margin-top:16px;">Business Location</h4>
+      <div class="field-row">
+        <div class="field"><label>City *</label><input id="b_city"></div>
+        <div class="field"><label>State *</label><input id="b_state"></div>
+      </div>
+      <div class="field-row">
+        <div class="field"><label>Area / Locality</label><input id="b_locality" placeholder="e.g. KPHB Phase 6"></div>
+        <div class="field"><label>PIN Code</label><input id="b_pincode"></div>
+      </div>
+      <div class="flex-between" style="margin-top:10px;">
+        <button class="btn btn-ghost" onclick="Wizard.goTo(2)">← Back</button>
+        <button class="btn btn-primary" onclick="Wizard.submitBusiness()">Continue →</button>
+      </div>
+    </section>
+
+    <!-- Step 4: Requirements Analysis -->
+    <section class="card wizard-step hidden" data-step="4">
+      <h3>Requirements Analysis <span class="muted" style="font-weight:400; text-transform:none;">(all optional — skip anything you don't already have)</span></h3>
+      <h4>Existing Equipment</h4>
+      <div id="equipmentRows"></div>
+      <button class="btn btn-outline btn-sm" onclick="Wizard.addEquipmentRow()">+ Add equipment</button>
+      <div class="divider"></div>
+      <div class="field" style="max-width:260px;"><label>Number of employees already available</label><input id="r_employees" type="number" min="0" value="0"></div>
+      <div class="field">
+        <label>Existing infrastructure</label>
+        <div class="checkbox-list" id="infraChips"></div>
+      </div>
+      <div class="flex-between" style="margin-top:10px;">
+        <button class="btn btn-ghost" onclick="Wizard.goTo(3)">← Back</button>
+        <button class="btn btn-primary" onclick="Wizard.submitRequirements()">Continue →</button>
+      </div>
+    </section>
+
+    <!-- Step 5: Cost Estimation -->
+    <section class="card wizard-step hidden" data-step="5">
+      <h3>Startup Cost Estimation</h3>
+      <p class="muted">Based on your business category, location and existing resources.</p>
+      <div class="grid cols-3" id="costCards"></div>
+      <div class="flex-between" style="margin-top:14px;">
+        <button class="btn btn-ghost" onclick="Wizard.goTo(4)">← Back</button>
+        <button class="btn btn-primary" onclick="Wizard.goTo(6)">Continue →</button>
+      </div>
+    </section>
+
+    <!-- Step 6: Capital -->
+    <section class="card wizard-step hidden" data-step="6">
+      <h3>Capital Declaration &amp; Verification</h3>
+      <div class="field"><label>How much capital do you currently have available for this business? *</label><input id="c_declared" type="number" placeholder="e.g. 400000"></div>
+      <div class="field">
+        <label>Upload Capital Proof <span class="muted">(bank statement, balance certificate, FD certificate, other financial proof — optional for demo)</span></label>
+        <input id="c_file" type="file">
+      </div>
+      <div class="callout info">Document upload does not guarantee authenticity. Real financial verification requires authorized banking integrations — this prototype simulates document processing.</div>
+      <button class="btn btn-primary" onclick="Wizard.submitCapital()">Verify Capital</button>
+      <div id="capitalResult" style="margin-top:14px;"></div>
+      <div class="flex-between" style="margin-top:14px;">
+        <button class="btn btn-ghost" onclick="Wizard.goTo(5)">← Back</button>
+        <button class="btn btn-primary hidden" id="capitalContinueBtn" onclick="Wizard.goTo(7)">Continue →</button>
+      </div>
+    </section>
+
+    <!-- Step 7: Scale recommendation + funding gap -->
+    <section class="card wizard-step hidden" data-step="7">
+      <h3>Business Scale Recommendation</h3>
+      <div id="scaleCards" class="grid cols-3"></div>
+      <div id="fundingGapArea" style="margin-top:16px;"></div>
+      <div class="flex-between" style="margin-top:14px;">
+        <button class="btn btn-ghost" onclick="Wizard.goTo(6)">← Back</button>
+        <button class="btn btn-primary" onclick="Wizard.goTo(8)">Continue to Feasibility →</button>
+      </div>
+    </section>
+
+    <!-- Step 8: Feasibility -->
+    <section class="card wizard-step hidden" data-step="8">
+      <h3>Feasibility Assessment</h3>
+      <div class="field" style="max-width:280px;"><label>Assess feasibility for scale</label>
+        <select id="f_scale"><option value="small">Small</option><option value="medium">Medium</option><option value="large">Large</option></select>
+      </div>
+      <button class="btn btn-primary" onclick="Wizard.runFeasibility()">Run Feasibility Assessment</button>
+      <div id="feasibilityResult" style="margin-top:16px;"></div>
+    </section>
+  </div>
+
+  <!-- ================= DASHBOARD ================= -->
+  <div id="dashboardShell" class="app-shell hidden">
+    <div class="sidebar">
+      <div class="nav-item" data-view="overview">🏠 Overview</div>
+      <div class="nav-item" data-view="financial">💰 Financial Dashboard</div>
+      <div class="nav-item" data-view="competitors">📍 Competitor Mapping</div>
+      <div class="nav-item" data-view="swot">📊 SWOT Analysis</div>
+      <div class="nav-item" data-view="opportunities">💡 Business Opportunities</div>
+      <div class="nav-item" data-view="schemes">🏛️ Government Schemes</div>
+      <div class="nav-item" data-view="growth">📈 Growth &amp; Expansion</div>
+      <div class="nav-item" data-view="profile">👤 Profile</div>
+    </div>
+    <div class="main-panel" id="mainPanel"></div>
+  </div>
+
+  <div id="toastRoot"></div>
+  <script src="js/common.js"></script>
+  <script src="js/entrepreneur.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+# Installed dependencies and generated files
+node_modules/
+coverage/
+dist/
+*.log
+
+# Runtime records and local uploads: never commit real user/financial data
+/data/db.json
+/data/db.json.*
+/uploads/
+/data/uploads/
+/exports/
+
+# Secrets and local environment files
+.env
+.env.*
+!.env.example
+.npmrc
+*.pem
+*.key
+*.p12
+
+# Editor and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

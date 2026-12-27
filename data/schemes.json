@@ -1,0 +1,101 @@
+[
+  {
+    "id": "SCH-NSFDC-MFS",
+    "name": "NSFDC Micro Finance Scheme",
+    "group": "NSFDC",
+    "targetCategory": "SC",
+    "description": "Small-ticket micro finance support for SC entrepreneurs starting or growing a micro business.",
+    "fundingType": "loan",
+    "maxAmount": 500000,
+    "eligibilityRules": { "casteCategory": "SC", "maxFundingRequired": 500000, "businessStage": ["new", "existing"] },
+    "officialLink": "https://nsfdc.nic.in/"
+  },
+  {
+    "id": "SCH-NSFDC-TL",
+    "name": "NSFDC Term Loan Scheme",
+    "group": "NSFDC",
+    "targetCategory": "SC",
+    "description": "Term loan for larger-scale SC-owned business ventures and expansion.",
+    "fundingType": "loan",
+    "maxAmount": 2000000,
+    "eligibilityRules": { "casteCategory": "SC", "minFundingRequired": 500000, "maxFundingRequired": 2000000, "businessStage": ["existing"] },
+    "officialLink": "https://nsfdc.nic.in/"
+  },
+  {
+    "id": "SCH-NSTFDC-TL",
+    "name": "NSTFDC Term Loan",
+    "group": "NSTFDC",
+    "targetCategory": "ST",
+    "description": "Term loan support for ST entrepreneurs for new or expanding businesses.",
+    "fundingType": "loan",
+    "maxAmount": 1500000,
+    "eligibilityRules": { "casteCategory": "ST", "maxFundingRequired": 1500000, "businessStage": ["new", "existing"] },
+    "officialLink": "https://nstfdc.nic.in/"
+  },
+  {
+    "id": "SCH-MUDRA-SHISHU",
+    "name": "PMMY MUDRA — Shishu",
+    "group": "PMMY",
+    "targetCategory": "General",
+    "description": "For very small / new businesses requiring loans up to ₹50,000.",
+    "fundingType": "loan",
+    "maxAmount": 50000,
+    "eligibilityRules": { "maxFundingRequired": 50000, "businessStage": ["new", "existing"] },
+    "officialLink": "https://www.mudra.org.in/"
+  },
+  {
+    "id": "SCH-MUDRA-KISHOR",
+    "name": "PMMY MUDRA — Kishor",
+    "group": "PMMY",
+    "targetCategory": "General",
+    "description": "For growing businesses requiring loans between ₹50,000 and ₹5,00,000.",
+    "fundingType": "loan",
+    "maxAmount": 500000,
+    "eligibilityRules": { "minFundingRequired": 50000, "maxFundingRequired": 500000, "businessStage": ["existing"] },
+    "officialLink": "https://www.mudra.org.in/"
+  },
+  {
+    "id": "SCH-MUDRA-TARUN",
+    "name": "PMMY MUDRA — Tarun",
+    "group": "PMMY",
+    "targetCategory": "General",
+    "description": "For well-established businesses requiring loans between ₹5,00,000 and ₹10,00,000.",
+    "fundingType": "loan",
+    "maxAmount": 1000000,
+    "eligibilityRules": { "minFundingRequired": 500000, "maxFundingRequired": 1000000, "businessStage": ["existing"], "minVerifiedAnnualSales": 300000 },
+    "officialLink": "https://www.mudra.org.in/"
+  },
+  {
+    "id": "SCH-MUDRA-TARUNPLUS",
+    "name": "PMMY MUDRA — Tarun Plus",
+    "group": "PMMY",
+    "targetCategory": "General",
+    "description": "For established businesses that have already availed and repaid Tarun loans, requiring ₹10,00,000–₹20,00,000.",
+    "fundingType": "loan",
+    "maxAmount": 2000000,
+    "eligibilityRules": { "minFundingRequired": 1000000, "maxFundingRequired": 2000000, "businessStage": ["existing"], "minVerifiedAnnualSales": 800000 },
+    "officialLink": "https://www.mudra.org.in/"
+  },
+  {
+    "id": "SCH-PMEGP",
+    "name": "PMEGP — Prime Minister's Employment Generation Programme",
+    "group": "Other",
+    "targetCategory": "General",
+    "description": "Credit-linked subsidy for setting up new micro-enterprises in manufacturing or services.",
+    "fundingType": "subsidy+loan",
+    "maxAmount": 5000000,
+    "eligibilityRules": { "businessStage": ["new"], "categoryIn": ["Manufacturing", "Services", "Food & Bakery"] },
+    "officialLink": "https://www.kviconline.gov.in/pmegpeportal/"
+  },
+  {
+    "id": "SCH-STANDUP",
+    "name": "Stand-Up India",
+    "group": "Other",
+    "targetCategory": "SC/ST/Women",
+    "description": "Bank loans between ₹10 lakh and ₹1 crore for greenfield enterprises by SC/ST and women entrepreneurs.",
+    "fundingType": "loan",
+    "maxAmount": 10000000,
+    "eligibilityRules": { "minFundingRequired": 1000000, "businessStage": ["new"] },
+    "officialLink": "https://www.standupmitra.in/"
+  }
+]

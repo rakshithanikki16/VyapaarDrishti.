@@ -1,0 +1,19 @@
+{
+  "name": "vyapaardrishti",
+  "version": "1.0.0",
+  "description": "VyapaarDrishti — entrepreneur support + community demand discovery prototype",
+  "main": "server.js",
+  "type": "commonjs",
+  "scripts": {
+    "start": "node server.js",
+    "seed": "node data/seed.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.19.2",
+    "multer": "^2.4.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
