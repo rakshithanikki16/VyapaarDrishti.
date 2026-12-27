@@ -1,5 +1,6 @@
 # VyapaarDrishti
 [![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen?style=for-the-badge)](https://vyapaardrishti.onrender.com)
+[![CI Status](https://github.com/rakshithanikki16/VyapaarDrishti./actions/workflows/ci.yml/badge.svg)](https://github.com/rakshithanikki16/VyapaarDrishti./actions)
 
 **Hyperlocal business advisory and community demand discovery**
 
